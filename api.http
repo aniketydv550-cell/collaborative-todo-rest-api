@@ -1,0 +1,45 @@
+@baseUrl = http://localhost:5000
+@taskId = PASTE_CREATED_TASK_ID_HERE
+
+### Health
+GET {{baseUrl}}/api/health
+
+### Create
+POST {{baseUrl}}/api/tasks
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment",
+  "description": "Implement and test endpoints",
+  "isCompleted": false,
+  "dueDate": "2026-12-30T12:00:00.000Z"
+}
+
+### Get all
+GET {{baseUrl}}/api/tasks
+
+### Filter completed
+GET {{baseUrl}}/api/tasks?completed=true
+
+### Get one
+GET {{baseUrl}}/api/tasks/{{taskId}}
+
+### Update partially
+PATCH {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{ "isCompleted": true }
+
+### Update
+PUT {{baseUrl}}/api/tasks/{{taskId}}
+Content-Type: application/json
+
+{
+  "title": "Finish REST API assignment",
+  "description": "Updated task details",
+  "isCompleted": false,
+  "dueDate": null
+}
+
+### Delete
+DELETE {{baseUrl}}/api/tasks/{{taskId}}
